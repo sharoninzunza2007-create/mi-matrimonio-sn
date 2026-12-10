@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi Matrimonio Premium</title>
+<meta name="claude:search" content="Organizador de matrimonio con cuenta regresiva, invitados con importación desde Excel y recordatorios por WhatsApp, mesas con acomodo automático, presupuesto con vencimientos, checklist, proveedores y cronograma. Tema oscuro rosa empolvado y tema marfil.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="mono" id="hMono" aria-hidden="true">♡</div>
+  <h1 id="hTitulo">Nuestro Matrimonio</h1>
+  <p id="hSub"></p>
+  <div id="hCount"></div>
+  <div class="meta"><span class="pill" id="hSync">Solo en este dispositivo</span><button class="pill" id="hSkin">Tema marfil</button></div>
+</header>
+<div class="navwrap"><nav id="tabs">
+  <button data-t="resumen">Resumen</button>
+  <button data-t="invitados">Invitados</button>
+  <button data-t="menu">Menú</button>
+  <button data-t="mesas">Mesas</button>
+  <button data-t="plano">Plano</button>
+  <button data-t="presupuesto">Presupuesto</button>
+  <button data-t="checklist">Checklist</button>
+  <button data-t="proveedores">Proveedores</button>
+  <button data-t="cronograma">Cronograma</button>
+</nav></div>
+<main id="main"></main>
+<script src="app.js"></script>
+<script type="module">
+import {startCloud} from './firebase-sync.js';
+window.cloud = startCloud({
+  getState: () => S,
+  setState: o => { S = migrate(o); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} rerenderKeep(); },
+  onStatus: t => { const e = document.getElementById('hSync'); if (e) e.textContent = t; },
+  onSignOut: () => { try { localStorage.removeItem(KEY); } catch (e) {} S = blank(); render(); }
+});
+</script>
+</body>
+</html>
